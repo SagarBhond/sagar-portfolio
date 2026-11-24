@@ -5,7 +5,7 @@
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;scroll-padding-top:86px}
-body{font-family:var(--font);background:var(--bg);color:var(--text);line-height:1.7;overflow-x:hidden}
+body{position:relative;font-family:var(--font);background:var(--bg);color:var(--text);line-height:1.7;overflow-x:hidden}
 a{color:inherit;text-decoration:none}
 .top-glow{position:absolute;top:0;left:25%;width:55vw;height:500px;background:radial-gradient(ellipse,rgba(0,132,255,.15),transparent 68%);pointer-events:none}
 .site-header{height:78px;padding:0 7%;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:20;background:rgba(5,17,37,.88);backdrop-filter:blur(18px);border-bottom:1px solid var(--line)}
@@ -81,3 +81,10 @@ footer{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap;paddin
 footer a{color:var(--cyan)}
 @media(max-width:800px){.site-header{padding:0 5%}.menu-toggle{display:block}nav{display:none;position:absolute;top:77px;left:0;right:0;padding:20px 6%;background:#081a34;border-bottom:1px solid var(--line);flex-direction:column;align-items:flex-start;gap:18px}nav.open{display:flex}.hero-content{padding-top:230px}.hero-grid{grid-template-columns:1fr;gap:45px}.hero-copy{text-align:center}.hero-lead{margin:auto}.hero-actions,.quick-facts{justify-content:center}.portrait-wrap{width:220px;grid-row:1}.intro-grid{grid-template-columns:1fr;gap:20px}.stat-row{grid-template-columns:repeat(2,1fr)}.stat:nth-child(2){border-right:0}.stat:nth-child(-n+2){border-bottom:1px solid var(--line)}.skill-groups{grid-template-columns:repeat(2,1fr)}.section-heading{display:block}.section-heading p{margin-top:10px}.timeline-item{grid-template-columns:125px 18px 1fr;gap:12px}}
 @media(max-width:540px){.hero{min-height:850px}.hero-banner{height:230px}.hero-content{padding:195px 20px 45px}.hero h1{font-size:54px}.hero h2{font-size:21px}.quick-facts{gap:9px}.quick-facts span{width:100%}.section{padding:75px 20px}.skill-groups,.project-grid,.edu-grid{grid-template-columns:1fr}.project-card.featured{grid-column:auto}.timeline-item{grid-template-columns:1fr 14px;gap:12px}.timeline-date{grid-column:1}.timeline-marker{grid-column:2;grid-row:1/3}.timeline-content{grid-column:1/3;padding-left:0}.stat{padding:14px 10px;gap:9px}.stat strong{font-size:21px}.stat span{font-size:10px}.contact-details{flex-direction:column;gap:9px}.hero-bottom{gap:12px}.hero-bottom i{width:20px}}
+
+/* Animated GIF page background — replace assets/background.gif with your own GIF */
+body::before{content:"";position:fixed;inset:0;z-index:-2;background:url('assets/background.gif') center/cover no-repeat;pointer-events:none}
+body::after{content:"";position:fixed;inset:0;z-index:-1;background:rgba(6,19,41,.72);pointer-events:none} /* readability overlay: lower alpha = more visible GIF */
+.hero{background:linear-gradient(110deg,rgba(7,21,45,.55) 0%,rgba(6,26,59,.35) 52%,rgba(4,18,42,.55) 100%)}
+.contact-section{background:radial-gradient(ellipse at 50% 100%,rgba(0,128,220,.17),transparent 65%),rgba(8,26,52,.8)}
+footer{background:rgba(4,16,36,.92)}

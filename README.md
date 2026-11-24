@@ -40,3 +40,8 @@ Open `index.html` in a browser. No build tools or package installation are requi
 - `assets/Sagar-Bhond-Resume.pdf`
 
 Review the résumé and contact details before publishing them publicly.
+
+## Animated GIF background
+The page background is `assets/background.gif` (set in `style.css`, see "Animated GIF page background").
+Replace that file with your own GIF (keep the name, or edit the URL in `style.css`).
+Adjust visibility via the overlay alpha in `body::after` (lower = brighter GIF). Keep the GIF under ~5 MB for fast loading.
