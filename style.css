@@ -87,3 +87,34 @@ footer a{color:var(--cyan)}
 .contact-details a:hover{filter:drop-shadow(0 0 12px rgba(255,255,255,.7));transform:translateY(-2px)}
 @keyframes rgbFlow{to{background-position:300% 0}}
 @media(prefers-reduced-motion:reduce){.contact-details a{animation:none;color:#68ddf8;background:none;-webkit-background-clip:border-box;background-clip:border-box}}
+
+/* ================= RGB EFFECT (site-wide) ================= */
+:root{--rgb:linear-gradient(90deg,#ff2d55,#ff9500,#ffee00,#34ff7a,#00e5ff,#3b82f6,#a855f7,#ff2d55)}
+@keyframes rgbFlow{to{background-position:300% 0}}
+@keyframes rgbHue{to{filter:hue-rotate(360deg)}}
+
+/* animated RGB gradient on highlighted headings */
+.hero h1 span,.gradient-text{background:var(--rgb);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:rgbFlow 6s linear infinite}
+
+/* animated RGB border on cards, stats and outline buttons */
+.skill-card,.project-card,.edu-card,.stat-row,.nav-cta,.button-ghost{position:relative}
+.skill-card::before,.project-card::before,.edu-card::before,.stat-row::before,.nav-cta::before,.button-ghost::before{
+  content:"";position:absolute;inset:-1px;border-radius:inherit;padding:1.5px;pointer-events:none;
+  background:var(--rgb);background-size:300% 100%;animation:rgbFlow 5s linear infinite;opacity:.55;
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;
+  mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);transition:opacity .3s}
+.skill-card:hover::before,.project-card:hover::before,.edu-card:hover::before,.nav-cta:hover::before,.button-ghost:hover::before{opacity:1}
+.skill-card:hover,.project-card:hover,.edu-card:hover{box-shadow:0 0 26px rgba(80,140,255,.22)}
+
+/* RGB glow on primary button and timeline markers */
+.button-primary{animation:rgbGlow 6s linear infinite}
+@keyframes rgbGlow{0%{box-shadow:0 8px 28px rgba(255,45,85,.35)}20%{box-shadow:0 8px 28px rgba(255,238,0,.3)}40%{box-shadow:0 8px 28px rgba(52,255,122,.3)}60%{box-shadow:0 8px 28px rgba(0,229,255,.35)}80%{box-shadow:0 8px 28px rgba(168,85,247,.35)}100%{box-shadow:0 8px 28px rgba(255,45,85,.35)}}
+.timeline-marker{animation:rgbHue 6s linear infinite}
+
+/* thin RGB line under the sticky header */
+header{border-bottom:0}
+header::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--rgb);background-size:300% 100%;animation:rgbFlow 6s linear infinite;opacity:.8}
+
+@media(prefers-reduced-motion:reduce){
+  .hero h1 span,.gradient-text,.skill-card::before,.project-card::before,.edu-card::before,.stat-row::before,.nav-cta::before,.button-ghost::before,.button-primary,.timeline-marker,header::after{animation:none}
+}
